@@ -1,0 +1,156 @@
+/* AXIOM GROUP SARL — feuille de style commune */
+:root{
+  --bg:#EEF2F7;        /* brume */
+  --panel:#FFFFFF;
+  --ink:#0A1B33;       /* nuit */
+  --mute:#52627A;      /* ardoise */
+  --line:#CCD6E3;
+  --blue:#1556D6;      /* fleuve */
+  --sun:#F5B700;       /* soleil */
+  --on-sun:#0A1B33;
+  --measure:64ch;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#081426;--panel:#0F213A;--ink:#E7EEF8;--mute:#98A9BF;--line:#243C5C;--blue:#5B9BFF;
+  }
+}
+:root[data-theme="dark"]{--bg:#081426;--panel:#0F213A;--ink:#E7EEF8;--mute:#98A9BF;--line:#243C5C;--blue:#5B9BFF}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 'IBM Plex Sans',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Unbounded,'Arial Black',system-ui,sans-serif;font-weight:600;line-height:1.12;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(2rem,4.6vw,3.4rem)}
+h2{font-size:clamp(1.45rem,3vw,2.1rem);margin-bottom:12px}
+h3{font-size:clamp(1.05rem,1.8vw,1.3rem)}
+p{margin:0 0 1em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:12px;z-index:10;background:var(--panel);padding:8px 14px}
+
+/* En-tête */
+.site-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;min-height:66px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 15px Unbounded,sans-serif;letter-spacing:.02em}
+.logo svg{flex:none}
+.site-nav{display:flex;gap:4px;flex-wrap:wrap}
+.site-nav a{padding:8px 13px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:500}
+.site-nav a:hover{background:var(--panel)}
+.site-nav a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+
+/* Boutons */
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 24px;background:var(--blue);color:#fff;text-decoration:none;font-weight:500;border-radius:999px;border:1.5px solid var(--blue);font-size:16px;cursor:pointer;font-family:inherit}
+.btn:hover{filter:brightness(1.08)}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.sun{background:var(--sun);border-color:var(--sun);color:var(--on-sun)}
+
+/* Héro */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;padding:56px 0 24px}
+.lead{max-width:52ch;color:var(--mute);font-size:1.12rem;margin:20px 0 28px}
+
+/* Le circuit : la ligne qui relie les trois pôles */
+.circuit{width:100%;height:auto;display:block}
+.circuit .wire{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 1.6s ease-out .2s forwards}
+.circuit .node{fill:var(--panel);stroke:var(--blue);stroke-width:3.5;transition:fill .2s}
+.circuit a:hover .node,.circuit a:focus-visible .node{fill:var(--sun);stroke:var(--ink)}
+.circuit a.on .node{fill:var(--sun);stroke:var(--ink)}
+.circuit .nm{font:600 17px Unbounded,sans-serif;fill:var(--ink)}
+.circuit .ds{font:400 14px 'IBM Plex Sans',sans-serif;fill:var(--mute)}
+.circuit .plug{fill:var(--ink)}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* Sections */
+.block{padding:56px 0 8px}
+.sub{color:var(--mute);max-width:var(--measure);margin:0 0 28px}
+
+/* Liste des pôles (accueil) */
+.poles{border-bottom:1px solid var(--line)}
+.poles a{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) minmax(0,.6fr);gap:16px;padding:26px 18px;border-top:1px solid var(--line);text-decoration:none;align-items:baseline;transition:background .2s}
+.poles a:hover{background:var(--panel)}
+.poles p{margin:0;color:var(--mute)}
+.poles .from{font-weight:500;text-align:right;color:var(--ink)}
+
+/* Grille d'offres */
+.offers{width:100%;border-collapse:collapse;font-size:16px}
+.offers th,.offers td{text-align:left;padding:16px 14px;border-top:1px solid var(--line);vertical-align:top}
+.offers thead th{border-top:0;color:var(--mute);font-weight:500;font-size:14px;padding-top:0}
+.offers tbody tr:last-child td{border-bottom:1px solid var(--line)}
+.offers td:first-child{font-weight:500;width:28%}
+.offers td:last-child{white-space:nowrap;font-weight:500;text-align:right}
+.offers th:last-child{text-align:right}
+.offers .muted{color:var(--mute);font-weight:400}
+.note{color:var(--mute);font-size:15px;margin-top:14px;max-width:var(--measure)}
+
+/* Liste à puces carrées */
+.list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.list li{padding:14px 0 14px 24px;border-top:1px solid var(--line);position:relative}
+.list li::before{content:"";position:absolute;left:0;top:23px;width:9px;height:9px;background:var(--blue)}
+.list b{display:block}
+.list span{color:var(--mute)}
+
+/* Étapes (vraie séquence) */
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
+.steps li{counter-increment:s;padding-top:16px;border-top:3px solid var(--ink)}
+.steps li::before{content:counter(s);font:600 28px Unbounded,sans-serif;color:var(--blue);display:block;margin-bottom:8px}
+.steps b{display:block;margin-bottom:4px}
+.steps span{color:var(--mute)}
+
+/* Fiche société */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0}
+.facts div{background:var(--panel);padding:20px}
+.facts dt{color:var(--mute);font-size:14px;margin-bottom:4px}
+.facts dd{margin:0;font-weight:500}
+
+/* Bandeau d'appel */
+.cta{background:var(--ink);color:var(--bg);padding:36px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;border-radius:6px}
+.cta h2{margin:0 0 8px}
+.cta p{margin:0;opacity:.82}
+.cta .btns{flex-direction:column;align-items:stretch}
+.cta .btn{text-align:center}
+.cta .btn.alt{color:var(--bg);border-color:var(--bg)}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.ways{list-style:none;padding:0;margin:0}
+.ways li{padding:16px 0;border-top:1px solid var(--line)}
+.ways li:last-child{border-bottom:1px solid var(--line)}
+.ways span{display:block;color:var(--mute);font-size:14px}
+.ways a{font-weight:500;text-decoration:none}
+.ways a:hover{color:var(--blue)}
+form{display:grid;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:24px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:11px 12px;width:100%}
+textarea{min-height:130px;resize:vertical}
+.form-actions{display:flex;gap:12px;flex-wrap:wrap}
+.form-hint{color:var(--mute);font-size:14px;margin:0}
+.form-error{color:#C0392B;font-size:15px;margin:0;min-height:1.2em}
+
+/* Pied de page */
+.site-footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mute);font-size:15px}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.site-footer a{text-decoration:none}
+.site-footer a:hover{color:var(--ink)}
+
+@media (max-width:820px){
+  .hero,.cta,.contact{grid-template-columns:1fr}
+  .hero{padding-top:32px}
+  .poles a{grid-template-columns:1fr;gap:4px}
+  .poles .from{text-align:left}
+  .list,.steps{grid-template-columns:1fr}
+  .cta{padding:24px}
+  .offers td:first-child{width:auto}
+  .offers thead{display:none}
+  .offers tr{display:block;border-top:1px solid var(--line);padding:12px 0}
+  .offers td{display:block;border:0;padding:2px 0;text-align:left}
+  .offers td:last-child{text-align:left;white-space:normal}
+  .offers tbody tr:last-child td{border-bottom:0}
+  .offers tbody tr:last-child{border-bottom:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .circuit .wire{stroke-dashoffset:0}
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact : AXIOM GROUP SARL, Kinshasa</title>
+<meta name="description" content="Contactez AXIOM GROUP par téléphone, WhatsApp ou e-mail pour un devis. Siège au n°22, avenue Télévision, Lingwala, Kinshasa.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="AXIOM GROUP, accueil"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M4 26 15 4l11 22M9 18h12"/></svg>AXIOM GROUP</a>
+  <nav class="site-nav" aria-label="Navigation principale">
+    <a href="index.html">Accueil</a>
+    <a href="digital.html">Digital</a>
+    <a href="energie.html">Énergie &amp; Technique</a>
+    <a href="services.html">Services &amp; Commerce</a>
+    <a href="contact.html" aria-current="page">Contact</a>
+  </nav>
+</div></header>
+
+<main id="contenu">
+<div class="wrap">
+  <section class="block">
+    <h1>Demander un devis</h1>
+    <p class="lead">Décrivez votre besoin : nous vous répondons avec une proposition chiffrée.</p>
+
+    <div class="contact">
+      <ul class="ways">
+        <li><span>Téléphone</span><a href="tel:+243823889051">+243 82 388 90 51</a></li>
+        <li><span>WhatsApp</span><a href="https://wa.me/243823889051">Écrire sur WhatsApp</a></li>
+        <li><span>E-mail</span><a href="mailto:badikongolo@gmail.com">badikongolo@gmail.com</a></li>
+        <li><span>Adresse</span>N°22, avenue Télévision, quartier La Voix du Peuple<br>Commune de Lingwala, Kinshasa, RD Congo</li>
+      </ul>
+
+      <form id="devis" novalidate>
+        <label>Votre nom
+          <input name="nom" autocomplete="name" required>
+        </label>
+        <label>Téléphone
+          <input name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+243 …">
+        </label>
+        <label>Pôle concerné
+          <select name="pole">
+            <option value="digital">AXIOM Digital : site, application, maintenance</option>
+            <option value="energie">AXIOM Énergie &amp; Technique : électricité, solaire, réseau</option>
+            <option value="services">AXIOM Services &amp; Commerce : achats, travaux, événements</option>
+            <option value="autre">Je ne sais pas encore</option>
+          </select>
+        </label>
+        <label>Votre besoin
+          <textarea name="message" required placeholder="Ce que vous voulez, le lieu, le délai, votre budget si vous l'avez."></textarea>
+        </label>
+        <p class="form-error" id="err" role="alert"></p>
+        <div class="form-actions">
+          <button class="btn" type="submit" value="whatsapp">Envoyer par WhatsApp</button>
+          <button class="btn alt" type="submit" value="email">Envoyer par e-mail</button>
+        </div>
+        <p class="form-hint">Le bouton ouvre WhatsApp ou votre messagerie avec le message déjà rempli : il ne reste qu'à l'envoyer.</p>
+      </form>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <span>AXIOM GROUP SARL · N°22, avenue Télévision, quartier La Voix du Peuple, commune de Lingwala, Kinshasa, RD Congo</span>
+  <a href="index.html">Accueil</a>
+</div></footer>
+
+<script src="assets/contact.js"></script>
+</body>
+</html>
