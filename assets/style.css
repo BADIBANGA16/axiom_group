@@ -102,6 +102,9 @@ a{color:inherit}
 .steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
 .steps li{counter-increment:s;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--grad-btn);color:#fff;font:600 18px Unbounded,sans-serif;margin-bottom:14px}
+.steps.four{grid-template-columns:repeat(4,1fr)}
+.poles.four{grid-template-columns:repeat(4,1fr)}
+.poles.four .pole{min-height:380px}
 .steps b{display:block;margin-bottom:4px}
 .steps span{color:var(--mute)}
 
@@ -133,6 +136,8 @@ a{color:inherit}
 .offers td:last-child,.offers th:last-child{text-align:right;white-space:nowrap}
 .offers td:last-child{font-weight:600;color:var(--cobalt)}
 .offers .muted{color:var(--mute);font-weight:400}
+.offers tr.group th{font:600 15px Unbounded,sans-serif;letter-spacing:-.01em;color:var(--ink);background:color-mix(in srgb,var(--azur) 10%,var(--panel));padding-top:14px;padding-bottom:14px;scroll-margin-top:90px}
+.offers tr.group th:last-child{text-align:left}
 .note{color:var(--mute);font-size:15px;margin-top:14px;max-width:var(--measure)}
 
 /* Bandeau d'appel */
@@ -174,6 +179,9 @@ textarea{min-height:130px;resize:vertical}
 .site-footer a:hover{color:#fff}
 .site-footer .credits{grid-column:1/-1;border-top:1px solid rgba(175,192,214,.18);padding-top:18px;font-size:13px}
 
+@media (max-width:1100px) and (min-width:901px){
+  .poles.four,.steps.four{grid-template-columns:repeat(2,1fr)}
+}
 @media (max-width:900px){
   .hero .wrap,.cta,.contact,.about,.split{grid-template-columns:1fr}
   .hero .wrap{min-height:auto;padding-top:56px;padding-bottom:56px}
@@ -183,7 +191,8 @@ textarea{min-height:130px;resize:vertical}
   .site-nav{flex-wrap:nowrap;overflow-x:auto;width:100%;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
   .site-nav::-webkit-scrollbar{display:none}
   .site-nav a{white-space:nowrap;padding:6px 12px;font-size:14px}
-  .poles{grid-template-columns:1fr}
+  .poles,.poles.four{grid-template-columns:1fr}
+  .steps.four{grid-template-columns:1fr}
   .pole{min-height:340px}
   .steps{grid-template-columns:1fr}
   .cta{padding:28px}

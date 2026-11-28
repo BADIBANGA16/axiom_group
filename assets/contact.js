@@ -6,6 +6,7 @@
     digital: 'AXIOM Digital',
     energie: 'AXIOM Énergie & Technique',
     services: 'AXIOM Services & Commerce',
+    location: 'Location de matériel BTP',
     autre: 'À préciser'
   };
 
