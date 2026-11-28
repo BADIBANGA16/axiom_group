@@ -5,16 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AXIOM GROUP SARL : numérique, énergie et services à Kinshasa</title>
 <meta name="description" content="AXIOM GROUP SARL conçoit vos logiciels et sites web, installe vos équipements électriques et solaires, et prend en charge vos achats et projets, à Kinshasa.">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#06142B">
+<link rel="icon" href="assets/img/favicon-64.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="site-header"><div class="wrap">
-  <a class="logo" href="index.html" aria-label="AXIOM GROUP, accueil"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M4 26 15 4l11 22M9 18h12"/></svg>AXIOM GROUP</a>
+  <a class="logo" href="index.html" aria-label="AXIOM GROUP, accueil"><img src="assets/img/logo-embleme.png" alt="" width="46" height="46"><span class="wordmark">AXIOM <span>GROUP</span></span></a>
   <nav class="site-nav" aria-label="Navigation principale">
     <a href="index.html" aria-current="page">Accueil</a>
     <a href="digital.html">Digital</a>
@@ -25,65 +27,93 @@
 </div></header>
 
 <main id="contenu">
-<div class="wrap">
-  <div class="hero">
-    <div>
-      <h1>Le numérique, l'énergie et les services, depuis Lingwala.</h1>
-      <p class="lead">AXIOM GROUP conçoit vos logiciels et vos sites, installe vos équipements électriques et solaires, et prend en charge vos achats et vos projets, à Kinshasa.</p>
-      <div class="btns"><a class="btn" href="contact.html">Demander un devis</a><a class="btn alt" href="#poles">Voir nos pôles</a></div>
+  <section class="hero">
+    <img class="bg" src="https://images.unsplash.com/photo-1623930180584-1b14bc584169?auto=format&amp;fit=crop&amp;w=1800&amp;q=70" alt="Boulevard de Kinshasa sous un ciel bleu, à Masina" fetchpriority="high">
+    <div class="wrap">
+      <div>
+        <h1>Le numérique, l'énergie et les services, depuis Kinshasa.</h1>
+        <p class="lead">AXIOM GROUP conçoit vos logiciels et vos sites, installe vos équipements électriques et solaires, et prend en charge vos achats et vos projets.</p>
+        <div class="btns"><a class="btn" href="contact.html">Demander un devis</a><a class="btn ghost" href="#poles">Découvrir nos pôles</a></div>
+      </div>
+      <svg class="orbit" viewBox="0 0 440 440" aria-hidden="true">
+        <defs>
+          <linearGradient id="argent" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5F8FB"/><stop offset="1" stop-color="#8E9CAE"/></linearGradient>
+          <linearGradient id="azur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CC8FF"/><stop offset="1" stop-color="#1D5BB8"/></linearGradient>
+        </defs>
+        <circle class="ring r3" cx="220" cy="220" r="196"/>
+        <circle class="ring r1" cx="220" cy="220" r="148" transform="rotate(-90 220 220)"/>
+        <ellipse class="ring r2" cx="220" cy="232" rx="206" ry="66" transform="rotate(-16 220 232)"/>
+        <circle class="dot" cx="410" cy="178" r="7"/>
+      </svg>
     </div>
-    <svg class="circuit" viewBox="0 0 520 400" role="group" aria-label="Les trois pôles d'AXIOM GROUP, reliés">
-      <path class="wire" d="M14 90 H310 V190 H390 V310 H40"/>
-      <circle class="plug" cx="14" cy="90" r="6"/><circle class="plug" cx="40" cy="310" r="6"/>
-      <a href="digital.html"><circle class="node" cx="130" cy="90" r="16"/><text class="nm" x="130" y="50" text-anchor="middle">Digital</text><text class="ds" x="130" y="134" text-anchor="middle">Logiciels et hébergement</text></a>
-      <a href="energie.html"><circle class="node" cx="390" cy="190" r="16"/><text class="nm" x="400" y="146" text-anchor="middle">Énergie</text><text class="ds" x="440" y="196">Solaire</text><text class="ds" x="440" y="214">et réseaux</text></a>
-      <a href="services.html"><circle class="node" cx="170" cy="310" r="16"/><text class="nm" x="170" y="356" text-anchor="middle">Services</text><text class="ds" x="170" y="378" text-anchor="middle">Commerce et projets</text></a>
-    </svg>
+  </section>
+
+  <div class="wrap">
+    <section class="block" id="poles">
+      <h2>Trois pôles, un seul interlocuteur</h2>
+      <p class="sub">Choisissez le domaine qui vous concerne pour voir nos prestations et nos prix.</p>
+      <div class="poles">
+        <a class="pole" href="digital.html">
+          <img src="https://images.unsplash.com/photo-1528901166007-3784c7dd3653?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Développeurs au travail sur leurs ordinateurs" loading="lazy">
+          <h3>AXIOM Digital</h3>
+          <p>Sites web, applications, hébergement et maintenance informatique.</p>
+          <span class="from">Site dès 300 USD</span>
+        </a>
+        <a class="pole" href="energie.html">
+          <img src="https://images.unsplash.com/photo-1668097613572-40b7c11c8727?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Technicien fixant des panneaux solaires" loading="lazy">
+          <h3>AXIOM Énergie &amp; Technique</h3>
+          <p>Électricité, solaire, réseaux, vidéosurveillance, bureaux clés en main.</p>
+          <span class="from">Sur devis après visite</span>
+        </a>
+        <a class="pole" href="services.html">
+          <img src="https://images.unsplash.com/photo-1765808376624-aba74b96859f?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Ouvriers posant une toiture en tôle rouge" loading="lazy">
+          <h3>AXIOM Services &amp; Commerce</h3>
+          <p>Achat et import de matériel, logistique, travaux, événements, voyages.</p>
+          <span class="from">Sur devis</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Comment nous travaillons</h2>
+      <p class="sub">Le même déroulé pour chaque projet, du plus petit au plus grand.</p>
+      <ol class="steps">
+        <li><b>Vous décrivez votre besoin</b><span>Par téléphone, WhatsApp ou e-mail, avec le lieu, le délai et votre budget si vous l'avez.</span></li>
+        <li><b>Vous recevez un devis chiffré</b><span>Prestations détaillées, prix en USD et en francs congolais, délai de réalisation.</span></li>
+        <li><b>Nous réalisons et nous suivons</b><span>Le travail démarre à la signature, et nous restons votre contact après la livraison.</span></li>
+      </ol>
+    </section>
+
+    <section class="block">
+      <div class="about">
+        <div class="emblem"><img src="assets/img/logo-embleme.png" alt="Emblème d'AXIOM GROUP : un A argenté dans un cercle bleu traversé par une orbite" width="256" height="256" loading="lazy"></div>
+        <div>
+          <h2>La société</h2>
+          <p class="sub">AXIOM GROUP est une société à responsabilité limitée de droit congolais, installée à Lingwala.</p>
+          <dl class="facts">
+            <div><dt>Forme</dt><dd>SARL, régie par l'Acte uniforme OHADA</dd></div>
+            <div><dt>Capital</dt><dd>1 000 USD</dd></div>
+            <div><dt>Gérant</dt><dd>Néhémie Badibanga Kongolo</dd></div>
+            <div><dt>Siège</dt><dd>N°22, avenue Télévision, Lingwala, Kinshasa</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="cta">
+        <div><h2>Un projet à nous confier ?</h2><p>Dites-nous ce dont vous avez besoin, nous vous répondons avec un devis chiffré.</p></div>
+        <div class="btns"><a class="btn" href="contact.html">Demander un devis</a><a class="btn ghost" href="tel:+243823889051">Appeler le +243 82 388 90 51</a></div>
+      </div>
+    </section>
   </div>
-
-  <section class="block" id="poles">
-    <h2>Trois pôles, un seul interlocuteur</h2>
-    <p class="sub">Choisissez le domaine qui vous concerne pour voir nos prestations et nos prix.</p>
-    <div class="poles">
-      <a href="digital.html"><h3>AXIOM Digital</h3><p>Sites web, applications, hébergement et maintenance informatique pour les entreprises.</p><span class="from">Site dès 300 USD</span></a>
-      <a href="energie.html"><h3>AXIOM Énergie &amp; Technique</h3><p>Installations électriques et solaires, réseaux, vidéosurveillance, bureaux clés en main.</p><span class="from">Sur devis</span></a>
-      <a href="services.html"><h3>AXIOM Services &amp; Commerce</h3><p>Achat et import de matériel, logistique, travaux, événements et voyages.</p><span class="from">Sur devis</span></a>
-    </div>
-  </section>
-
-  <section class="block">
-    <h2>Comment nous travaillons</h2>
-    <p class="sub">Le même déroulé pour chaque projet, du plus petit au plus grand.</p>
-    <ol class="steps">
-      <li><b>Vous décrivez votre besoin</b><span>Par téléphone, WhatsApp ou e-mail, avec le lieu, le délai et votre budget si vous l'avez.</span></li>
-      <li><b>Vous recevez un devis chiffré</b><span>Prestations détaillées, prix en USD et en francs congolais, délai de réalisation.</span></li>
-      <li><b>Nous réalisons et nous suivons</b><span>Le travail démarre à la signature, et nous restons votre contact après la livraison.</span></li>
-    </ol>
-  </section>
-
-  <section class="block">
-    <h2>La société</h2>
-    <p class="sub">AXIOM GROUP est une société à responsabilité limitée de droit congolais.</p>
-    <dl class="facts">
-      <div><dt>Forme</dt><dd>SARL, régie par l'Acte uniforme OHADA</dd></div>
-      <div><dt>Capital</dt><dd>1 000 USD</dd></div>
-      <div><dt>Gérant</dt><dd>Néhémie Badibanga Kongolo</dd></div>
-      <div><dt>Siège</dt><dd>N°22, avenue Télévision, Lingwala, Kinshasa</dd></div>
-    </dl>
-  </section>
-
-  <section class="block">
-    <div class="cta">
-      <div><h2>Un projet à nous confier ?</h2><p>Dites-nous ce dont vous avez besoin. Nous vous répondons avec un devis chiffré.</p></div>
-      <div class="btns"><a class="btn sun" href="contact.html">Demander un devis</a><a class="btn alt" href="tel:+243823889051">Appeler le +243 82 388 90 51</a></div>
-    </div>
-  </section>
-</div>
 </main>
 
 <footer class="site-footer"><div class="wrap">
-  <span>AXIOM GROUP SARL · N°22, avenue Télévision, quartier La Voix du Peuple, commune de Lingwala, Kinshasa, RD Congo</span>
-  <a href="contact.html">Nous contacter</a>
+  <div class="brand"><img src="assets/img/logo-embleme.png" alt="" width="52" height="52"><div><b>AXIOM GROUP SARL</b>N°22, avenue Télévision, quartier La Voix du Peuple, commune de Lingwala, Kinshasa, RD Congo</div></div>
+  <nav aria-label="Pôles"><a href="digital.html">AXIOM Digital</a><a href="energie.html">AXIOM Énergie &amp; Technique</a><a href="services.html">AXIOM Services &amp; Commerce</a></nav>
+  <div><a href="tel:+243823889051">+243 82 388 90 51</a><br><a href="contact.html">Demander un devis</a></div>
+  <p class="credits">Photos : Unsplash, sous licence Unsplash. © 2026 AXIOM GROUP SARL.</p>
 </div></footer>
 </body>
 </html>
