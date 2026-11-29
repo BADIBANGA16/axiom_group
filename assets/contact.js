@@ -4,7 +4,7 @@
 (function () {
   // Adresse « /exec » de l'application web Google Apps Script (voir apps-script/README.md).
   // Tant qu'elle est vide, seuls les boutons WhatsApp et e-mail s'affichent.
-  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxmWdUVILYMWCfAHd41Hw4poP-RCy7PwAVqvVJnfvevA2nMuFypyfE_atjVUP90UatAQg/exec';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxeRkiuHYofvpF65zJY3NAC0hQoBPMq2bZ_r-XsSbb1VJN8h7w15x7oC4cvuIR9HbI3/exec';
 
   var WHATSAPP = '243823889051';
   var EMAIL = 'axiomceo@axiomgroupsarl.com';
