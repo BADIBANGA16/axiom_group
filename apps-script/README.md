@@ -8,11 +8,12 @@ Comptez environ 15 minutes. Tout se fait avec le compte **axiomceo@axiomgroupsar
 
 | Étape | Automatique ? |
 |---|---|
-| Référence unique par pôle : `AXG-DIG-…`, `AXG-ENE-…`, `AXG-SRV-…`, `AXG-LOC-…`, `AXG-GEN-…` | Oui |
+| Référence unique par pôle : `AXG-DIG-…`, `AXG-ENE-…`, `AXG-SRV-…`, `AXG-LOC-…`, `AXG-LOG-…`, `AXG-GEN-…` | Oui |
 | Enregistrement dans l'onglet « Demandes » avec un statut | Oui |
 | Accusé de réception au client, avec sa référence | Oui |
 | Notification à axiomceo@axiomgroupsarl.com (sujet `[LOC] Nouvelle demande …`) | Oui |
-| Devis PDF pour la location BTP et les offres Digital, si les prix sont remplis | Oui |
+| Devis PDF pour la location BTP, les offres Digital et la logistique dans Kinshasa, si les prix sont remplis | Oui |
+| Devis pour un transport vers une province | Ligne créée sans prix (« À chiffrer ») : vous la complétez |
 | Devis pour l'énergie, les services et les travaux | Vous remplissez les lignes, le PDF se génère depuis le menu |
 | Envoi du devis au client | Quand vous cochez « Valider l'envoi » |
 
@@ -69,9 +70,16 @@ Pour vérifier le déploiement, ouvrez l'URL dans le navigateur. Elle doit affic
    - **À chiffrer** : dans l'onglet **Lignes**, complétez les prix de cette référence, ou ajoutez des lignes pour une demande énergie ou services. Revenez sur la ligne de la demande, puis menu **AXIOM > Générer ou mettre à jour le devis**. Vérifiez et cochez **Valider l'envoi**.
 3. Quand le client répond, passez le statut à **Accepté** ou **Refusé**.
 
-## Modifier le script plus tard
+## Mettre à jour le script (nouvelle version)
 
-Après une modification de `Code.gs` : **Déployer > Gérer les déploiements > Modifier (crayon) > Version : Nouvelle version > Déployer**. L'URL `/exec` reste la même.
+À faire à chaque nouvelle version de `Code.gs`, par exemple l'ajout de la logistique :
+
+1. Dans l'éditeur Apps Script, remplacez tout le contenu de `Code.gs` par la nouvelle version, puis enregistrez.
+2. Choisissez la fonction **`installer`** et cliquez sur **Exécuter**. Elle ajoute les nouveaux articles dans « Tarifs » et les nouvelles colonnes, **sans toucher à vos prix ni à vos demandes**.
+3. Remplissez les prix des nouveaux articles. Pour la logistique : `LOG-CAMIONNETTE`, `LOG-FOURGON`, `LOG-PLATEAU` et `LOG-BENNE` (prix d'un trajet dans Kinshasa), `LOG-MANUT` (par personne et par heure), `LOG-CHARIOT` (par heure), `LOG-STOCK-PAL` (par palette et par mois).
+4. **Déployer > Gérer les déploiements > crayon (Modifier) > Version : Nouvelle version > Déployer**. L'URL `/exec` reste la même : rien à changer sur le site.
+
+Ne créez pas de « Nouveau déploiement » : cela change l'URL, et le site ne la connaîtrait pas.
 
 ## Limites à connaître
 

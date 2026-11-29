@@ -29,6 +29,7 @@ const POLES = {
   energie:  { code: 'ENE', nom: 'AXIOM Énergie & Technique' },
   services: { code: 'SRV', nom: 'AXIOM Services & Commerce' },
   location: { code: 'LOC', nom: 'Location de matériel BTP' },
+  logistique: { code: 'LOG', nom: 'Logistique, transport et manutention' },
   autre:    { code: 'GEN', nom: 'À préciser' }
 };
 
@@ -42,7 +43,7 @@ const STATUT = {
 
 const COLS_DEMANDES = ['Date', 'Référence', 'Pôle', 'Nom', 'Téléphone', 'E-mail', 'Entreprise',
   'Adresse du chantier', 'Début', 'Fin', 'Montage', 'Message', 'Statut', 'Total TTC (USD)',
-  'Devis PDF', "Valider l'envoi", 'Envoyé le', 'ID PDF'];
+  'Devis PDF', "Valider l'envoi", 'Envoyé le', 'ID PDF', 'Détails'];
 const COLS_LIGNES = ['Référence', 'Code', 'Désignation', 'Quantité', 'Unité', 'Durée', 'Base', 'Prix unitaire (USD)', 'Total (USD)'];
 const COLS_TARIFS = ['Code', 'Pôle', 'Désignation', 'Unité', 'Base de prix', 'Prix unitaire (USD)'];
 
@@ -67,8 +68,17 @@ const TARIFS_DEFAUT = [
   ['DIG-APP', 'digital', 'Application sur mesure', 'forfait', 'forfait', ''],
   ['DIG-MAI5', 'digital', 'Maintenance informatique, 1 à 5 postes', 'mois', 'mois', 100],
   ['DIG-MAI10', 'digital', 'Maintenance informatique, 6 à 10 postes', 'mois', 'mois', 200],
-  ['DIG-HEB', 'digital', 'Hébergement géré', 'mois', 'mois', 25]
+  ['DIG-HEB', 'digital', 'Hébergement géré', 'mois', 'mois', 25],
+  // Logistique : prix des trajets dans Kinshasa. Vers une province, le devis reste « À chiffrer ».
+  ['LOG-CAMIONNETTE', 'logistique', 'Transport en camionnette (Kinshasa)', 'trajet', 'trajet', ''],
+  ['LOG-FOURGON', 'logistique', 'Transport en camion fourgon (Kinshasa)', 'trajet', 'trajet', ''],
+  ['LOG-PLATEAU', 'logistique', 'Transport en camion plateau (Kinshasa)', 'trajet', 'trajet', ''],
+  ['LOG-BENNE', 'logistique', 'Transport en camion benne (Kinshasa)', 'trajet', 'trajet', ''],
+  ['LOG-MANUT', 'logistique', 'Manutentionnaire (chargement, déchargement)', 'personne', 'heure', ''],
+  ['LOG-CHARIOT', 'logistique', 'Chariot élévateur avec cariste', 'chariot', 'heure', ''],
+  ['LOG-STOCK-PAL', 'logistique', 'Stockage sur palette', 'palette', 'mois', '']
 ];
+const BASES = ['jour', 'semaine', 'mois', 'heure', 'trajet', 'forfait'];
 
 const PARAMS_DEFAUT = [
   ['Taux USD vers FC', 2250, 'Francs congolais pour 1 USD'],
@@ -105,9 +115,12 @@ function installer() {
   feuille_(ss, CFG.LIGNES, COLS_LIGNES);
 
   const tar = feuille_(ss, CFG.TARIFS, COLS_TARIFS);
-  if (tar.getLastRow() < 2) tar.getRange(2, 1, TARIFS_DEFAUT.length, COLS_TARIFS.length).setValues(TARIFS_DEFAUT);
+  // Ajoute les articles manquants sans toucher aux prix déjà saisis (mise à jour du script).
+  const existants = tar.getLastRow() > 1 ? tar.getRange(2, 1, tar.getLastRow() - 1, 1).getValues().map(r => r[0]) : [];
+  const manquants = TARIFS_DEFAUT.filter(t => existants.indexOf(t[0]) < 0);
+  if (manquants.length) tar.getRange(tar.getLastRow() + 1, 1, manquants.length, COLS_TARIFS.length).setValues(manquants);
   tar.getRange(2, 5, 200, 1).setDataValidation(
-    SpreadsheetApp.newDataValidation().requireValueInList(['jour', 'semaine', 'mois', 'forfait'], true).build());
+    SpreadsheetApp.newDataValidation().requireValueInList(BASES, true).build());
 
   const par = feuille_(ss, CFG.PARAMS, ['Paramètre', 'Valeur', 'Note']);
   if (par.getLastRow() < 2) par.getRange(2, 1, PARAMS_DEFAUT.length, 3).setValues(PARAMS_DEFAUT);
@@ -148,6 +161,18 @@ function doPost(e) {
     if (!nom) throw new Error('Le nom est obligatoire.');
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Une adresse e-mail valide est obligatoire pour recevoir le devis.');
 
+    // Logistique : trajet et marchandise rangés dans « Adresse », « Début » et « Détails ».
+    const g = pole === 'logistique' && d.log && typeof d.log === 'object' ? d.log : null;
+    let details = '';
+    if (g) {
+      const zone = g.zone === 'province' ? 'vers une province' : 'dans Kinshasa';
+      details = ['Trajet ' + zone,
+        g.nature ? 'Marchandise : ' + texte_(g.nature, 120) : '',
+        Number(g.poids) > 0 ? 'Poids : environ ' + Number(g.poids) + ' t' : ''].filter(Boolean).join(' · ');
+      d.adresse = [texte_(g.enlevement, 90), texte_(g.livraison, 90)].filter(Boolean).join(' → ');
+      d.debut = g.date;
+    }
+
     const ss = classeur_();
     const dem = ss.getSheetByName(CFG.DEMANDES);
     const lock = LockService.getScriptLock();
@@ -159,7 +184,7 @@ function doPost(e) {
         'Date': new Date(), 'Référence': ref, 'Pôle': POLES[pole].nom, 'Nom': nom, 'Téléphone': tel,
         'E-mail': email, 'Entreprise': texte_(d.entreprise, 120), 'Adresse du chantier': texte_(d.adresse, 200),
         'Début': date_(d.debut), 'Fin': date_(d.fin), 'Montage': d.montage ? 'Oui' : '',
-        'Message': message, 'Statut': STATUT.A_CHIFFRER, "Valider l'envoi": false
+        'Message': message, 'Statut': STATUT.A_CHIFFRER, "Valider l'envoi": false, 'Détails': details
       };
       // Un texte qui commence par = + - @ serait interprété comme une formule : on le neutralise.
       dem.appendRow(COLS_DEMANDES.map(c => {
@@ -174,7 +199,7 @@ function doPost(e) {
     const pret = genererDevis_(ref);
 
     accuseReception_(email, nom, ref, pole);
-    notifierAxiom_(ref, pole, nom, tel, email, message, pret);
+    notifierAxiom_(ref, pole, nom, tel, email, [details, d.adresse, message].filter(Boolean).join('\n'), pret);
     if (pret && param_('Envoi automatique des devis (OUI/NON)').toString().toUpperCase() === 'OUI') envoyerDevis_(ref);
 
     return json_({ ok: true, ref: ref });
@@ -194,13 +219,15 @@ function doGet() {
 function ecrireLignes_(ref, pole, d) {
   const tarifs = tarifs_();
   const lignes = [];
-  const ajouter = (code, qte, duree) => {
+  // sansPrix : force une ligne « à chiffrer » (ex. transport vers une province).
+  const ajouter = (code, qte, duree, sansPrix) => {
     const t = tarifs[code];
     if (!t || !(qte > 0)) return;
     const base = t.base;
-    const dur = base === 'forfait' ? 1 : duree;
-    const pu = t.prix === '' ? '' : Number(t.prix);
-    lignes.push([ref, code, t.designation, qte, t.unite, dur, base, pu, pu === '' ? '' : arrondi_(qte * dur * pu)]);
+    const dur = base === 'forfait' || base === 'trajet' ? 1 : duree;
+    const pu = sansPrix || t.prix === '' ? '' : Number(t.prix);
+    const designation = sansPrix ? String(t.designation).replace('(Kinshasa)', '(vers une province)') : t.designation;
+    lignes.push([ref, code, designation, qte, t.unite, dur, base, pu, pu === '' ? '' : arrondi_(qte * dur * pu)]);
   };
 
   if (pole === 'location' && d.items && typeof d.items === 'object') {
@@ -218,6 +245,15 @@ function ecrireLignes_(ref, pole, d) {
   }
   if (pole === 'digital' && d.offre && tarifs[d.offre] && d.offre.indexOf('DIG-') === 0) {
     ajouter(d.offre, 1, 1);
+  }
+  if (pole === 'logistique' && d.log && typeof d.log === 'object') {
+    const g = d.log;
+    const entier = (v, max) => Math.min(Math.max(Math.floor(Number(v) || 0), 0), max);
+    const vehicules = ['LOG-CAMIONNETTE', 'LOG-FOURGON', 'LOG-PLATEAU', 'LOG-BENNE'];
+    if (vehicules.indexOf(g.vehicule) >= 0) ajouter(g.vehicule, entier(g.trajets, 500), 1, g.zone === 'province');
+    if (entier(g.manutPers, 200) > 0) ajouter('LOG-MANUT', entier(g.manutPers, 200), Math.max(entier(g.manutHeures, 2000), 1));
+    if (entier(g.chariotHeures, 2000) > 0) ajouter('LOG-CHARIOT', 1, entier(g.chariotHeures, 2000));
+    if (entier(g.palettes, 100000) > 0) ajouter('LOG-STOCK-PAL', entier(g.palettes, 100000), Math.max(entier(g.mois, 120), 1));
   }
   if (lignes.length) {
     const sh = classeur_().getSheetByName(CFG.LIGNES);
@@ -286,7 +322,8 @@ function htmlDevis_(o) {
   const usd = n => Number(n).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USD';
   const fc = n => Math.round(n).toLocaleString('fr-FR') + ' FC';
   const dateDevis = Utilities.formatDate(new Date(), 'Africa/Kinshasa', 'dd/MM/yyyy');
-  const libelleDuree = l => l.base === 'forfait' ? '' : l.duree + ' ' + (l.base === 'jour' ? 'j' : l.base === 'semaine' ? 'sem.' : 'mois');
+  const unites = { jour: 'j', semaine: 'sem.', mois: 'mois', heure: 'h' };
+  const libelleDuree = l => (l.base === 'forfait' || l.base === 'trajet') ? '' : l.duree + ' ' + (unites[l.base] || '');
   let logo = '';
   try {
     const b = UrlFetchApp.fetch(CFG.LOGO_URL, { muteHttpExceptions: true });
@@ -294,11 +331,16 @@ function htmlDevis_(o) {
   } catch (e) { /* devis sans logo */ }
 
   const ids = ['RCCM', 'Id. Nat.', 'NIF'].filter(k => param_(k)).map(k => k + ' : ' + p(k)).join(' · ');
-  const chantier = d['Adresse du chantier'] ? '<div>Chantier : ' + echapper_(d['Adresse du chantier']) + '</div>' : '';
-  const periode = d['Début'] ? '<div>Période : du ' + jour_(d['Début']) + ' au ' + jour_(d['Fin'] || d['Début']) + '</div>' : '';
+  const estLog = String(o.ref).indexOf('AXG-LOG-') === 0;
+  const chantier = d['Adresse du chantier'] ? '<div>' + (estLog ? 'Trajet' : 'Chantier') + ' : ' + echapper_(d['Adresse du chantier']) + '</div>' : '';
+  const periode = !d['Début'] ? '' : estLog
+    ? '<div>Date : ' + jour_(d['Début']) + '</div>'
+    : '<div>Période : du ' + jour_(d['Début']) + ' au ' + jour_(d['Fin'] || d['Début']) + '</div>';
+  const plus = d['Détails'] ? '<div>' + echapper_(d['Détails']) + '</div>' : '';
 
+  const pluriel = (q, u) => (q > 1 && /^[a-zéèàù]+$/i.test(String(u)) && !/[sx]$/.test(String(u)) && u !== 'forfait') ? u + 's' : u;
   const rows = o.lignes.map((l, i) =>
-    '<tr><td>' + (i + 1) + '</td><td>' + echapper_(l.designation) + '</td><td class="n">' + l.qte + ' ' + echapper_(l.unite) +
+    '<tr><td>' + (i + 1) + '</td><td>' + echapper_(l.designation) + '</td><td class="n">' + l.qte + ' ' + echapper_(pluriel(l.qte, l.unite)) +
     '</td><td class="n">' + libelleDuree(l) + '</td><td class="n">' + usd(l.pu) + '</td><td class="n">' + usd(l.total) + '</td></tr>').join('');
 
   // Mise en page en tableaux : le convertisseur PDF de Google ne gère pas flexbox.
@@ -321,7 +363,7 @@ function htmlDevis_(o) {
     '<table class="box"><tr><td><b>Client</b><div>' + echapper_(d['Nom']) + '</div>' +
     (d['Entreprise'] ? '<div>' + echapper_(d['Entreprise']) + '</div>' : '') +
     '<div>' + echapper_(d['Téléphone']) + '</div><div>' + echapper_(d['E-mail']) + '</div></td>' +
-    '<td><b>Objet</b>' + chantier + periode + (d['Montage'] ? '<div>Montage et démontage inclus</div>' : '') + '</td></tr></table>' +
+    '<td><b>Objet</b>' + chantier + periode + plus +(d['Montage'] ? '<div>Montage et démontage inclus</div>' : '') + '</td></tr></table>' +
     '<table class="items"><tr><th>N°</th><th>Désignation</th><th class="n">Quantité</th><th class="n">Durée</th><th class="n">Prix unitaire</th><th class="n">Total</th></tr>' + rows + '</table>' +
     '<table class="tot"><tr><td>Sous-total HT</td><td class="n">' + usd(o.ht) + '</td></tr>' +
     (o.tvaPct ? '<tr><td>TVA ' + o.tvaPct + ' %</td><td class="n">' + usd(o.tva) + '</td></tr>' : '<tr><td colspan="2" class="muted">TVA non applicable</td></tr>') +

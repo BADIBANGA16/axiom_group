@@ -22,6 +22,7 @@
     <a href="energie.html">Énergie &amp; Technique</a>
     <a href="services.html">Services &amp; Commerce</a>
     <a href="location.html">Location BTP</a>
+    <a href="logistique.html">Logistique</a>
     <a href="contact.html" aria-current="page">Contact</a>
   </nav>
 </div></header>
@@ -67,6 +68,7 @@
               <option value="energie">AXIOM Énergie &amp; Technique : électricité, solaire, réseau</option>
               <option value="services">AXIOM Services &amp; Commerce : achats, travaux, événements</option>
               <option value="location">Location de matériel BTP : échafaudages, pieds droits, coffrage</option>
+              <option value="logistique">Logistique : transport, manutention, stockage</option>
               <option value="autre">Je ne sais pas encore</option>
             </select>
           </label>
@@ -116,6 +118,59 @@
             <label class="check"><input name="montage" type="checkbox"> Je souhaite le montage et le démontage par votre équipe</label>
           </fieldset>
 
+          <fieldset class="pole-fields" data-pole="logistique">
+            <legend>Votre envoi</legend>
+            <div class="row2">
+              <label>Lieu d'enlèvement
+                <input name="lg_enlevement" placeholder="Commune, quartier, avenue">
+              </label>
+              <label>Lieu de livraison
+                <input name="lg_livraison" placeholder="Commune ou ville">
+              </label>
+            </div>
+            <div class="row2">
+              <label>Destination
+                <select name="lg_zone">
+                  <option value="kinshasa">Dans Kinshasa</option>
+                  <option value="province">Vers une autre province</option>
+                </select>
+              </label>
+              <label>Date souhaitée
+                <input name="lg_date" type="date">
+              </label>
+            </div>
+            <div class="row2">
+              <label>Nature de la marchandise
+                <input name="lg_nature" placeholder="Ex. ciment, cartons, mobilier, matériel">
+              </label>
+              <label>Poids approximatif <span class="opt">tonnes</span>
+                <input name="lg_poids" type="number" min="0" step="0.1" inputmode="decimal">
+              </label>
+            </div>
+            <p class="qty-title">Prestations <span class="opt">laissez vide ce dont vous n'avez pas besoin</span></p>
+            <div class="row2">
+              <label>Véhicule
+                <select name="lg_vehicule">
+                  <option value="">Aucun transport ou je ne sais pas</option>
+                  <option value="LOG-CAMIONNETTE">Camionnette : petites charges</option>
+                  <option value="LOG-FOURGON">Camion fourgon : marchandises à protéger</option>
+                  <option value="LOG-PLATEAU">Camion plateau : matériaux, encombrants</option>
+                  <option value="LOG-BENNE">Camion benne : sable, gravier, vrac</option>
+                </select>
+              </label>
+              <label>Nombre de trajets
+                <input name="lg_trajets" type="number" min="0" step="1" inputmode="numeric">
+              </label>
+            </div>
+            <div class="qty lg">
+              <label>Manutentionnaires <span class="opt">personnes</span><input name="lg_manut_pers" type="number" min="0" step="1" inputmode="numeric"></label>
+              <label>Durée de manutention <span class="opt">heures</span><input name="lg_manut_h" type="number" min="0" step="1" inputmode="numeric"></label>
+              <label>Chariot élévateur avec cariste <span class="opt">heures</span><input name="lg_chariot_h" type="number" min="0" step="1" inputmode="numeric"></label>
+              <label>Stockage <span class="opt">palettes</span><input name="lg_palettes" type="number" min="0" step="1" inputmode="numeric"></label>
+              <label>Durée de stockage <span class="opt">mois</span><input name="lg_mois" type="number" min="0" step="1" inputmode="numeric"></label>
+            </div>
+          </fieldset>
+
           <label>Votre besoin
             <textarea name="message" placeholder="Ce que vous voulez, le lieu, le délai, votre budget si vous l'avez."></textarea>
           </label>
@@ -136,7 +191,7 @@
 
 <footer class="site-footer"><div class="wrap">
   <div class="brand"><img src="assets/img/logo-embleme.png" alt="" width="52" height="52"><div><b>AXIOM GROUP SARL</b>N°22, avenue Télévision, quartier La Voix du Peuple, commune de Lingwala, Kinshasa, RD Congo</div></div>
-  <nav aria-label="Pôles"><a href="digital.html">AXIOM Digital</a><a href="energie.html">AXIOM Énergie &amp; Technique</a><a href="services.html">AXIOM Services &amp; Commerce</a><a href="location.html">Location de matériel BTP</a></nav>
+  <nav aria-label="Pôles"><a href="digital.html">AXIOM Digital</a><a href="energie.html">AXIOM Énergie &amp; Technique</a><a href="services.html">AXIOM Services &amp; Commerce</a><a href="location.html">Location de matériel BTP</a><a href="logistique.html">Logistique et transport</a></nav>
   <div><a href="tel:+243823889051">+243 82 388 90 51</a><br><a href="index.html">Accueil</a></div>
   <p class="credits">Photos : Unsplash, sous licence Unsplash. © 2026 AXIOM GROUP SARL.</p>
 </div></footer>

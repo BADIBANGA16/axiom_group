@@ -13,6 +13,7 @@
     energie: 'AXIOM Énergie & Technique',
     services: 'AXIOM Services & Commerce',
     location: 'Location de matériel BTP',
+    logistique: 'Logistique, transport et manutention',
     autre: 'À préciser'
   };
 
@@ -42,7 +43,7 @@
 
   function quantites() {
     var items = {};
-    Array.prototype.forEach.call(form.querySelectorAll('.qty input'), function (i) {
+    Array.prototype.forEach.call(form.querySelectorAll('[data-pole="location"] .qty input'), function (i) {
       var n = Math.floor(Number(i.value));
       if (n > 0) items[i.name] = n;
     });
@@ -72,7 +73,29 @@
       d.montage = form.montage.checked;
       d.items = quantites();
     }
+    if (p === 'logistique') {
+      var n = function (name) { var v = Number(form[name].value); return v > 0 ? v : 0; };
+      d.log = {
+        enlevement: form.lg_enlevement.value.trim(),
+        livraison: form.lg_livraison.value.trim(),
+        zone: form.lg_zone.value,
+        date: form.lg_date.value,
+        nature: form.lg_nature.value.trim(),
+        poids: n('lg_poids'),
+        vehicule: form.lg_vehicule.value,
+        trajets: Math.floor(n('lg_trajets')),
+        manutPers: Math.floor(n('lg_manut_pers')),
+        manutHeures: Math.floor(n('lg_manut_h')),
+        chariotHeures: Math.floor(n('lg_chariot_h')),
+        palettes: Math.floor(n('lg_palettes')),
+        mois: Math.floor(n('lg_mois'))
+      };
+    }
     return d;
+  }
+
+  function logistiqueRenseignee(g) {
+    return g && (g.enlevement || g.livraison || g.nature || (g.vehicule && g.trajets) || g.manutPers || g.chariotHeures || g.palettes);
   }
 
   // Texte lisible pour WhatsApp et l'e-mail.
@@ -90,6 +113,16 @@
       });
       if (d.montage) l.push('Montage et démontage souhaités');
     }
+    if (d.pole === 'logistique') {
+      var g = d.log;
+      if (g.enlevement || g.livraison) l.push('Trajet : ' + (g.enlevement || '?') + ' → ' + (g.livraison || '?') + (g.zone === 'province' ? ' (province)' : ' (Kinshasa)'));
+      if (g.date) l.push('Date : ' + g.date);
+      if (g.nature) l.push('Marchandise : ' + g.nature + (g.poids ? ', environ ' + g.poids + ' t' : ''));
+      if (g.vehicule) l.push('Véhicule : ' + form.lg_vehicule.options[form.lg_vehicule.selectedIndex].text + (g.trajets ? ', ' + g.trajets + ' trajet(s)' : ''));
+      if (g.manutPers) l.push('Manutention : ' + g.manutPers + ' personne(s)' + (g.manutHeures ? ' pendant ' + g.manutHeures + ' h' : ''));
+      if (g.chariotHeures) l.push('Chariot élévateur : ' + g.chariotHeures + ' h');
+      if (g.palettes) l.push('Stockage : ' + g.palettes + ' palette(s)' + (g.mois ? ' pendant ' + g.mois + ' mois' : ''));
+    }
     l.push('Nom : ' + d.nom);
     if (d.entreprise) l.push('Entreprise : ' + d.entreprise);
     if (d.tel) l.push('Téléphone : ' + d.tel);
@@ -106,7 +139,7 @@
     e.preventDefault();
     var via = e.submitter ? e.submitter.value : (ENDPOINT ? 'direct' : 'whatsapp');
     var d = donnees();
-    var detail = d.message || (d.items && Object.keys(d.items).length) || d.offre;
+    var detail = d.message || (d.items && Object.keys(d.items).length) || d.offre || logistiqueRenseignee(d.log);
 
     if (!d.nom) return erreur('Indiquez votre nom pour continuer.', form.nom);
     if (!detail) return erreur('Décrivez votre besoin ou indiquez les quantités souhaitées.', form.message);
@@ -114,6 +147,11 @@
       return erreur('Indiquez une adresse e-mail valide : c\'est là que vous recevrez le devis.', form.email);
     }
     if (d.debut && d.fin && d.fin < d.debut) return erreur('La date de fin doit être après la date de début.', form.fin);
+    if (d.log) {
+      if (d.log.vehicule && !d.log.trajets) return erreur('Indiquez le nombre de trajets pour le véhicule choisi.', form.lg_trajets);
+      if (d.log.manutPers && !d.log.manutHeures) return erreur('Indiquez la durée de manutention en heures.', form.lg_manut_h);
+      if (d.log.palettes && !d.log.mois) return erreur('Indiquez la durée de stockage en mois.', form.lg_mois);
+    }
     err.textContent = '';
 
     if (via === 'email') {
