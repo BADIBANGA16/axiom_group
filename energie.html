@@ -3,109 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AXIOM Énergie &amp; Technique : électricité, solaire et réseaux à Kinshasa</title>
-<meta name="description" content="Installations électriques et solaires, réseaux informatiques, vidéosurveillance et bureaux clés en main pour les entreprises et particuliers de Kinshasa.">
-<meta name="theme-color" content="#06142B">
+<title>AXIOM Énergie & Technique : électricité, solaire et réseaux à Kinshasa</title>
+<meta name="description" content="Installations électriques et solaires, réseaux, vidéosurveillance et bureaux clés en main à Kinshasa.">
+<meta name="theme-color" content="#0a0b0c">
 <link rel="icon" href="assets/img/favicon-64.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://images.unsplash.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="preload" href="assets/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/axiom.css">
 </head>
-<body>
+<body class="page">
 <a class="skip" href="#contenu">Aller au contenu</a>
-<header class="site-header"><div class="wrap">
-  <a class="logo" href="index.html" aria-label="AXIOM GROUP, accueil"><img src="assets/img/logo-embleme.png" alt="" width="46" height="46"><span class="wordmark">AXIOM <span>GROUP</span></span></a>
-  <nav class="site-nav" aria-label="Navigation principale">
-    <a href="index.html">Accueil</a>
-    <a href="digital.html">Digital</a>
-    <a href="energie.html" aria-current="page">Énergie &amp; Technique</a>
-    <a href="services.html">Services &amp; Commerce</a>
-    <a href="location.html">Location BTP</a>
-    <a href="logistique.html">Logistique</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-</div></header>
-
+<header class="hdr" id="hdr">
+  <a class="brand" href="index.html" aria-label="AXIOM GROUP, accueil"><img src="assets/img/axiom-symbole.svg" alt="" width="34" height="29"><span>AXIOM <b>GROUP</b></span></a>
+  <nav class="hdr-nav" aria-label="Pôles"><a href="digital.html">Digital</a><a href="energie.html" aria-current=page>Énergie</a><a href="services.html">Services</a><a href="location.html">Location BTP</a><a href="logistique.html">Logistique</a><a href="contact.html">Contact</a></nav>
+  <div class="hdr-act"><a class="btn" href="contact.html">Demander un devis</a><button class="btn-menu" id="btn-menu" aria-expanded="false" aria-controls="mnav">Menu</button></div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Menu"><a href="index.html">Accueil</a><a href="digital.html">Digital</a><a href="energie.html">Énergie</a><a href="services.html">Services</a><a href="location.html">Location BTP</a><a href="logistique.html">Logistique</a><a href="contact.html">Contact</a></nav>
 <main id="contenu">
-  <section class="hero short">
-    <img class="bg" src="https://images.unsplash.com/photo-1668097613572-40b7c11c8727?auto=format&amp;fit=crop&amp;w=1800&amp;q=70" alt="Technicien vissant des panneaux solaires sur un toit" fetchpriority="high">
-    <div class="wrap">
-      <div>
-        <h1>Du courant stable et un réseau qui fonctionne, même pendant les coupures.</h1>
-        <p class="lead">Nous étudions, installons et entretenons vos installations électriques et solaires, vos réseaux et votre vidéosurveillance, pour les bureaux comme pour les maisons.</p>
-        <div class="btns"><a class="btn" href="contact.html?pole=energie">Demander une visite</a><a class="btn ghost" href="#offres">Voir les prestations</a></div>
-      </div>
-      <svg class="orbit" viewBox="0 0 440 440" aria-hidden="true">
-        <defs>
-          <linearGradient id="argent" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5F8FB"/><stop offset="1" stop-color="#8E9CAE"/></linearGradient>
-          <linearGradient id="azur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CC8FF"/><stop offset="1" stop-color="#1D5BB8"/></linearGradient>
-        </defs>
-        <circle class="ring r3" cx="220" cy="220" r="196"/>
-        <circle class="ring r1" cx="220" cy="220" r="148" transform="rotate(-90 220 220)"/>
-        <ellipse class="ring r2" cx="220" cy="232" rx="206" ry="66" transform="rotate(-16 220 232)"/>
-        <circle class="dot" cx="410" cy="178" r="7"/>
-      </svg>
+  <section class="ph">
+    <canvas id="scene" data-kf="3" data-decal="0.2" aria-hidden="true"></canvas>
+    <div class="film__veil" aria-hidden="true"></div>
+    <div class="ph__txt">
+      <p class="lab sur">02 · Énergie & Technique</p>
+      <h1 class="d1">Gardez la lumière<br>quand le réseau coupe.</h1>
+      <p class="txt">Solaire, électricité, réseau et vidéosurveillance, dimensionnés après une visite sur place, pour bureaux, commerces et maisons.</p>
+      <div class="acts"><a class="btn" href="contact.html">Demander un devis</a></div>
     </div>
   </section>
-
-  <div class="wrap">
-    <section class="block" id="offres">
-      <h2>Nos prestations</h2>
-      <p class="sub">Chaque installation dépend du lieu et de vos besoins : le prix est fixé après une visite et un devis.</p>
-      <table class="offers">
-        <thead><tr><th scope="col">Prestation</th><th scope="col">Ce qui est inclus</th><th scope="col">Prix</th></tr></thead>
-        <tbody>
-          <tr><td>Installation solaire</td><td>Étude de consommation, panneaux, batteries, onduleur, mise en service</td><td>sur devis</td></tr>
-          <tr><td>Installation électrique</td><td>Bureaux, commerces, maisons : pose, mise en conformité, tableaux</td><td>sur devis</td></tr>
-          <tr><td>Réseau informatique et Wi-Fi</td><td>Câblage, points d'accès, configuration, tests</td><td>sur devis</td></tr>
-          <tr><td>Vidéosurveillance</td><td>Caméras, enregistreur, accès à distance depuis votre téléphone</td><td>sur devis</td></tr>
-          <tr><td>Bureau clé en main</td><td>Informatique, réseau, solaire et maintenance, avec le pôle Digital</td><td>sur devis</td></tr>
-          <tr><td>Entretien</td><td>Contrôle périodique de vos installations électriques et solaires</td><td>sur devis <span class="muted">par mois</span></td></tr>
-        </tbody>
-      </table>
-      <p class="note">Le matériel est commandé après validation du devis et versement d'un acompte.</p>
-    </section>
-
-    <section class="block">
-      <div class="split">
-        <div class="photo"><img src="https://images.unsplash.com/photo-1758101755915-462eddc23f57?auto=format&amp;fit=crop&amp;w=1000&amp;q=70" alt="Électricien contrôlant un tableau électrique avec un testeur" loading="lazy"></div>
-        <div>
-          <h2>Pour qui</h2>
-          <ul class="list">
-            <li><b>Entreprises et bureaux</b><span>Garder les ordinateurs et le réseau allumés pendant les coupures.</span></li>
-            <li><b>Commerces</b><span>Éclairage, caisse, caméras et Wi-Fi fiables.</span></li>
-            <li><b>ONG et institutions</b><span>Installations conformes à vos appels d'offres.</span></li>
-            <li><b>Particuliers</b><span>Électricité de la maison et kit solaire adapté.</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="block">
-      <h2>Comment se passe une installation</h2>
-      <ol class="steps">
-        <li><b>Visite et étude</b><span>Nous mesurons vos besoins sur place et vous remettons un devis.</span></li>
-        <li><b>Installation</b><span>Le matériel est commandé, posé et mis en service par notre équipe.</span></li>
-        <li><b>Suivi</b><span>Nous vous montrons l'utilisation, puis assurons l'entretien si vous le souhaitez.</span></li>
-      </ol>
-    </section>
-
-    <section class="block">
-      <div class="cta">
-        <div><h2>Demandez une visite</h2><p>Indiquez l'adresse et ce que vous voulez alimenter ou installer, nous fixons un rendez-vous.</p></div>
-        <div class="btns"><a class="btn" href="contact.html?pole=energie">Demander une visite</a><a class="btn ghost" href="tel:+243823889051">Appeler le +243 82 388 90 51</a></div>
-      </div>
-    </section>
-  </div>
+  <section class="sec">
+    <div class="sec__tete" data-vu><p class="lab">Prestations</p><h2 class="d2">Chaque installation<br>est dimensionnée sur place.</h2><p class="txt">Le prix est fixé après une visite et un devis.</p></div>
+    <div data-vu><table class="tab"><thead><tr><th scope="col">Prestation</th><th scope="col">Inclus</th><th scope="col">Prix</th></tr></thead><tbody><tr><td>Installation solaire</td><td>Étude de consommation, panneaux, batteries, onduleur, mise en service</td><td>sur devis</td></tr><tr><td>Installation électrique</td><td>Bureaux, commerces, maisons : pose, mise en conformité, tableaux</td><td>sur devis</td></tr><tr><td>Réseau informatique et Wi-Fi</td><td>Câblage, points d'accès, configuration, tests</td><td>sur devis</td></tr><tr><td>Vidéosurveillance</td><td>Caméras, enregistreur, accès à distance depuis votre téléphone</td><td>sur devis</td></tr><tr><td>Bureau clé en main</td><td>Informatique, réseau, solaire et maintenance, avec le pôle Digital</td><td>sur devis</td></tr><tr><td>Entretien</td><td>Contrôle périodique de vos installations</td><td>sur devis</td></tr></tbody></table><p class="note">Le matériel est commandé après validation du devis et versement d'un acompte.</p></div>
+  </section>  <section class="sec">
+    <div class="sec__tete" data-vu><p class="lab">Pour qui</p><h2 class="d2">Ceux qui ne peuvent pas<br>s'arrêter de travailler.</h2></div>
+    <div data-vu><ul class="puces"><li><b>Entreprises et bureaux</b><span>Ordinateurs et réseau allumés pendant les coupures.</span></li><li><b>Commerces</b><span>Éclairage, caisse, caméras et Wi-Fi fiables.</span></li><li><b>ONG et institutions</b><span>Installations conformes à vos appels d'offres.</span></li><li><b>Particuliers</b><span>Électricité de la maison et kit solaire adapté.</span></li></ul></div>
+  </section>  <section class="sec">
+    <div class="sec__tete" data-vu><p class="lab">Méthode</p><h2 class="d2">Visite, installation,<br>suivi.</h2></div>
+    <div data-vu><ol class="etapes"><li><span class="grand num">01</span><h3>Visite et étude</h3><p>Nous mesurons vos besoins sur place et remettons un devis.</p></li><li><span class="grand num">02</span><h3>Installation</h3><p>Le matériel est commandé, posé et mis en service.</p></li><li><span class="grand num">03</span><h3>Suivi</h3><p>Prise en main, puis entretien si vous le souhaitez.</p></li></ol></div>
+  </section>
 </main>
-
-<footer class="site-footer"><div class="wrap">
-  <div class="brand"><img src="assets/img/logo-embleme.png" alt="" width="52" height="52"><div><b>AXIOM GROUP SARL</b>N°22, avenue Télévision, quartier La Voix du Peuple, commune de Lingwala, Kinshasa, RD Congo</div></div>
-  <nav aria-label="Pôles"><a href="digital.html">AXIOM Digital</a><a href="energie.html">AXIOM Énergie &amp; Technique</a><a href="services.html">AXIOM Services &amp; Commerce</a><a href="location.html">Location de matériel BTP</a><a href="logistique.html">Logistique et transport</a></nav>
-  <div><a href="tel:+243823889051">+243 82 388 90 51</a><br><a href="contact.html">Demander un devis</a></div>
-  <p class="credits">Photos : Unsplash, sous licence Unsplash. © 2026 AXIOM GROUP SARL.</p>
-</div></footer>
+<footer class="ft">
+  <a class="brand" href="index.html"><img src="assets/img/axiom-symbole.svg" alt="" width="34" height="29"><span>AXIOM <b>GROUP</b></span></a>
+  <p>AXIOM GROUP SARL · N°22, avenue Télévision, quartier La Voix du Peuple, Lingwala, Kinshasa, RD Congo</p>
+  <p><a href="tel:+243823889051">+243 82 388 90 51</a> · <a href="mailto:axiomceo@axiomgroupsarl.com">axiomceo@axiomgroupsarl.com</a></p>
+</footer>
+<script type="module" src="assets/js/page.js"></script>
 </body>
 </html>

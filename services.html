@@ -3,95 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AXIOM Services &amp; Commerce : achats, logistique, travaux et événements à Kinshasa</title>
-<meta name="description" content="Achat et import de matériel, logistique et transport, construction et rénovation, événementiel, voyages et beauté, avec AXIOM GROUP à Kinshasa.">
-<meta name="theme-color" content="#06142B">
+<title>AXIOM Services & Commerce : achats, travaux, événements à Kinshasa</title>
+<meta name="description" content="Achat et import de matériel, construction et rénovation, événementiel et voyages, beauté, avec AXIOM GROUP à Kinshasa.">
+<meta name="theme-color" content="#0a0b0c">
 <link rel="icon" href="assets/img/favicon-64.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://images.unsplash.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="preload" href="assets/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/axiom.css">
 </head>
-<body>
+<body class="page">
 <a class="skip" href="#contenu">Aller au contenu</a>
-<header class="site-header"><div class="wrap">
-  <a class="logo" href="index.html" aria-label="AXIOM GROUP, accueil"><img src="assets/img/logo-embleme.png" alt="" width="46" height="46"><span class="wordmark">AXIOM <span>GROUP</span></span></a>
-  <nav class="site-nav" aria-label="Navigation principale">
-    <a href="index.html">Accueil</a>
-    <a href="digital.html">Digital</a>
-    <a href="energie.html">Énergie &amp; Technique</a>
-    <a href="services.html" aria-current="page">Services &amp; Commerce</a>
-    <a href="location.html">Location BTP</a>
-    <a href="logistique.html">Logistique</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-</div></header>
-
+<header class="hdr" id="hdr">
+  <a class="brand" href="index.html" aria-label="AXIOM GROUP, accueil"><img src="assets/img/axiom-symbole.svg" alt="" width="34" height="29"><span>AXIOM <b>GROUP</b></span></a>
+  <nav class="hdr-nav" aria-label="Pôles"><a href="digital.html">Digital</a><a href="energie.html">Énergie</a><a href="services.html" aria-current=page>Services</a><a href="location.html">Location BTP</a><a href="logistique.html">Logistique</a><a href="contact.html">Contact</a></nav>
+  <div class="hdr-act"><a class="btn" href="contact.html">Demander un devis</a><button class="btn-menu" id="btn-menu" aria-expanded="false" aria-controls="mnav">Menu</button></div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Menu"><a href="index.html">Accueil</a><a href="digital.html">Digital</a><a href="energie.html">Énergie</a><a href="services.html">Services</a><a href="location.html">Location BTP</a><a href="logistique.html">Logistique</a><a href="contact.html">Contact</a></nav>
 <main id="contenu">
-  <section class="hero short">
-    <img class="bg" src="https://images.unsplash.com/photo-1765808376624-aba74b96859f?auto=format&amp;fit=crop&amp;w=1800&amp;q=70" alt="Ouvriers posant une charpente et une toiture en tôle rouge" fetchpriority="high">
-    <div class="wrap">
-      <div>
-        <h1>Vos achats, transports, travaux et événements, confiés à un seul interlocuteur.</h1>
-        <p class="lead">Nous trouvons, importons et livrons ce dont vous avez besoin, et coordonnons vos projets avec des partenaires choisis, pour que vous n'ayez qu'un contact.</p>
-        <div class="btns"><a class="btn" href="contact.html?pole=services">Demander un devis</a><a class="btn ghost" href="#domaines">Voir les domaines</a></div>
-      </div>
-      <svg class="orbit" viewBox="0 0 440 440" aria-hidden="true">
-        <defs>
-          <linearGradient id="argent" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5F8FB"/><stop offset="1" stop-color="#8E9CAE"/></linearGradient>
-          <linearGradient id="azur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CC8FF"/><stop offset="1" stop-color="#1D5BB8"/></linearGradient>
-        </defs>
-        <circle class="ring r3" cx="220" cy="220" r="196"/>
-        <circle class="ring r1" cx="220" cy="220" r="148" transform="rotate(-90 220 220)"/>
-        <ellipse class="ring r2" cx="220" cy="232" rx="206" ry="66" transform="rotate(-16 220 232)"/>
-        <circle class="dot" cx="410" cy="178" r="7"/>
-      </svg>
+  <section class="ph">
+    <canvas id="scene" data-kf="1" data-decal="0.2" aria-hidden="true"></canvas>
+    <div class="film__veil" aria-hidden="true"></div>
+    <div class="ph__txt">
+      <p class="lab sur">Services & Commerce</p>
+      <h1 class="d1">Vos achats et vos projets,<br>un seul contact.</h1>
+      <p class="txt">Nous trouvons, importons et livrons ce dont vous avez besoin, et coordonnons vos projets avec des partenaires choisis.</p>
+      <div class="acts"><a class="btn" href="contact.html">Demander un devis</a></div>
     </div>
   </section>
-
-  <div class="wrap">
-    <section class="block" id="domaines">
-      <div class="split">
-        <div class="photo"><img src="https://images.unsplash.com/photo-1740914994657-f1cdffdc418e?auto=format&amp;fit=crop&amp;w=1000&amp;q=70" alt="Chariot élévateur dans un entrepôt rempli de rayonnages" loading="lazy"></div>
-        <div>
-          <h2>Nos domaines</h2>
-          <p class="sub">Chaque demande reçoit un devis. Le transport, les travaux et les voyages sont réalisés avec des partenaires que nous coordonnons.</p>
-          <ul class="list">
-            <li><b>Commerce général et import</b><span>Matériel informatique, équipements, matériaux de construction, carrelage.</span></li>
-            <li><b><a href="logistique.html">Logistique, transport et manutention</a></b><span>Transport routier, chargement, stockage et livraison : voir les prestations.</span></li>
-            <li><b>Construction et rénovation</b><span>Aménagement de bureaux et de bâtiments, suivi de chantier.</span></li>
-            <li><b><a href="location.html">Location de matériel de chantier</a></b><span>Échafaudages, pieds droits, coffrages, bétonnières : voir le catalogue.</span></li>
-            <li><b>Événementiel et voyages</b><span>Fêtes, lancements, billets, hôtels et documents de voyage.</span></li>
-            <li><b>Beauté et esthétique</b><span>Prestations sur rendez-vous, renseignements sur demande.</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="block">
-      <h2>Comment se passe une commande</h2>
-      <ol class="steps">
-        <li><b>Vous nous dites ce qu'il vous faut</b><span>Produit, quantité, lieu et date, ou le projet à organiser.</span></li>
-        <li><b>Nous chiffrons</b><span>Vous recevez un devis avec le prix, le délai et les conditions.</span></li>
-        <li><b>Nous livrons ou réalisons</b><span>Après l'acompte, nous commandons, coordonnons et livrons.</span></li>
-      </ol>
-    </section>
-
-    <section class="block">
-      <div class="cta">
-        <div><h2>Une commande ou un projet ?</h2><p>Décrivez-le en quelques lignes, nous revenons vers vous avec un devis.</p></div>
-        <div class="btns"><a class="btn" href="contact.html?pole=services">Demander un devis</a><a class="btn ghost" href="tel:+243823889051">Appeler le +243 82 388 90 51</a></div>
-      </div>
-    </section>
-  </div>
+  <section class="sec">
+    <div class="sec__tete" data-vu><p class="lab">Domaines</p><h2 class="d2">Un réseau de partenaires,<br>un seul interlocuteur.</h2><p class="txt">Chaque demande reçoit un devis ; le transport, les travaux et les voyages sont réalisés avec des partenaires que nous coordonnons.</p></div>
+    <div data-vu><ul class="puces"><li><b>Commerce général et import</b><span>Matériel informatique, équipements, matériaux de construction, carrelage.</span></li><li><b>Construction et rénovation</b><span>Aménagement de bureaux et de bâtiments, suivi de chantier.</span></li><li><b><a href="location.html">Location de matériel BTP</a></b><span>Échafaudages, pieds droits, coffrage : voir le catalogue.</span></li><li><b><a href="logistique.html">Logistique et transport</a></b><span>Transport, manutention, stockage : voir le pôle.</span></li><li><b>Événementiel et voyages</b><span>Fêtes, lancements, billets, hôtels et documents de voyage.</span></li><li><b>Beauté et esthétique</b><span>Prestations sur rendez-vous, renseignements sur demande.</span></li></ul></div>
+  </section>  <section class="sec">
+    <div class="sec__tete" data-vu><p class="lab">Méthode</p><h2 class="d2">Vous demandez,<br>nous livrons.</h2></div>
+    <div data-vu><ol class="etapes"><li><span class="grand num">01</span><h3>Vous nous dites ce qu'il vous faut</h3><p>Produit, quantité, lieu, date, ou le projet à organiser.</p></li><li><span class="grand num">02</span><h3>Nous chiffrons</h3><p>Un devis avec le prix, le délai et les conditions.</p></li><li><span class="grand num">03</span><h3>Nous livrons ou réalisons</h3><p>Après l'acompte, nous commandons, coordonnons et livrons.</p></li></ol></div>
+  </section>
 </main>
-
-<footer class="site-footer"><div class="wrap">
-  <div class="brand"><img src="assets/img/logo-embleme.png" alt="" width="52" height="52"><div><b>AXIOM GROUP SARL</b>N°22, avenue Télévision, quartier La Voix du Peuple, commune de Lingwala, Kinshasa, RD Congo</div></div>
-  <nav aria-label="Pôles"><a href="digital.html">AXIOM Digital</a><a href="energie.html">AXIOM Énergie &amp; Technique</a><a href="services.html">AXIOM Services &amp; Commerce</a><a href="location.html">Location de matériel BTP</a><a href="logistique.html">Logistique et transport</a></nav>
-  <div><a href="tel:+243823889051">+243 82 388 90 51</a><br><a href="contact.html">Demander un devis</a></div>
-  <p class="credits">Photos : Unsplash, sous licence Unsplash. © 2026 AXIOM GROUP SARL.</p>
-</div></footer>
+<footer class="ft">
+  <a class="brand" href="index.html"><img src="assets/img/axiom-symbole.svg" alt="" width="34" height="29"><span>AXIOM <b>GROUP</b></span></a>
+  <p>AXIOM GROUP SARL · N°22, avenue Télévision, quartier La Voix du Peuple, Lingwala, Kinshasa, RD Congo</p>
+  <p><a href="tel:+243823889051">+243 82 388 90 51</a> · <a href="mailto:axiomceo@axiomgroupsarl.com">axiomceo@axiomgroupsarl.com</a></p>
+</footer>
+<script type="module" src="assets/js/page.js"></script>
 </body>
 </html>

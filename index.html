@@ -3,151 +3,176 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AXIOM GROUP SARL : numérique, énergie et services à Kinshasa</title>
-<meta name="description" content="AXIOM GROUP SARL conçoit vos logiciels et sites web, installe vos équipements électriques et solaires, et prend en charge vos achats et projets, à Kinshasa.">
-<meta name="theme-color" content="#06142B">
+<title>AXIOM GROUP : digital, énergie, BTP et logistique à Kinshasa</title>
+<meta name="description" content="AXIOM GROUP SARL : sites et logiciels, électricité et solaire, location de matériel BTP, transport et logistique, à Kinshasa. Un seul interlocuteur, un devis numéroté.">
+<meta name="theme-color" content="#0a0b0c">
 <link rel="icon" href="assets/img/favicon-64.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://images.unsplash.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="preload" href="assets/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/axiom.css">
 </head>
 <body>
-<a class="skip" href="#contenu">Aller au contenu</a>
-<header class="site-header"><div class="wrap">
-  <a class="logo" href="index.html" aria-label="AXIOM GROUP, accueil"><img src="assets/img/logo-embleme.png" alt="" width="46" height="46"><span class="wordmark">AXIOM <span>GROUP</span></span></a>
-  <nav class="site-nav" aria-label="Navigation principale">
-    <a href="index.html" aria-current="page">Accueil</a>
-    <a href="digital.html">Digital</a>
-    <a href="energie.html">Énergie &amp; Technique</a>
-    <a href="services.html">Services &amp; Commerce</a>
-    <a href="location.html">Location BTP</a>
-    <a href="logistique.html">Logistique</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-</div></header>
+<a class="skip" href="#services">Aller au contenu</a>
 
-<main id="contenu">
-  <section class="hero">
-    <img class="bg" src="https://images.unsplash.com/photo-1623930180584-1b14bc584169?auto=format&amp;fit=crop&amp;w=1800&amp;q=70" alt="Boulevard de Kinshasa sous un ciel bleu, à Masina" fetchpriority="high">
-    <div class="wrap">
-      <div>
-        <h1>Le numérique, l'énergie et les services, depuis Kinshasa.</h1>
-        <p class="lead">AXIOM GROUP conçoit vos logiciels et vos sites, installe vos équipements électriques et solaires, et prend en charge vos achats et vos projets.</p>
-        <div class="btns"><a class="btn" href="contact.html">Demander un devis</a><a class="btn ghost" href="#poles">Découvrir nos pôles</a></div>
-      </div>
-      <svg class="orbit" viewBox="0 0 440 440" aria-hidden="true">
-        <defs>
-          <linearGradient id="argent" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5F8FB"/><stop offset="1" stop-color="#8E9CAE"/></linearGradient>
-          <linearGradient id="azur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CC8FF"/><stop offset="1" stop-color="#1D5BB8"/></linearGradient>
-        </defs>
-        <circle class="ring r3" cx="220" cy="220" r="196"/>
-        <circle class="ring r1" cx="220" cy="220" r="148" transform="rotate(-90 220 220)"/>
-        <ellipse class="ring r2" cx="220" cy="232" rx="206" ry="66" transform="rotate(-16 220 232)"/>
-        <circle class="dot" cx="410" cy="178" r="7"/>
+<header class="hdr" id="hdr">
+  <a class="brand" href="#film" data-aller="0" aria-label="AXIOM GROUP, haut de page">
+    <img src="assets/img/axiom-symbole.svg" alt="" width="34" height="29"><span>AXIOM <b>GROUP</b></span>
+  </a>
+  <div class="hdr-mid" aria-hidden="true"><span class="lab">Chapitre</span> <span class="num" id="compteur">01</span><span class="lab"> / 05</span></div>
+  <div class="hdr-act">
+    <a class="lien" href="#poles">Nos pôles</a>
+    <a class="btn" href="#contact">Demander un devis</a>
+    <button class="btn-menu" id="btn-menu" aria-expanded="false" aria-controls="mnav">Menu</button>
+  </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Menu">
+  <a href="#film" data-aller="1">AXIOM Digital</a><a href="#film" data-aller="2">Énergie &amp; Technique</a>
+  <a href="#film" data-aller="3">Location BTP</a><a href="#film" data-aller="4">Logistique</a>
+  <a href="#services">Services</a><a href="#poles">Pôles</a><a href="#faq">Questions</a><a href="#contact">Demander un devis</a>
+</nav>
+
+<main>
+  <section class="film" id="film" aria-label="AXIOM GROUP en cinq chapitres">
+    <div class="film__stage" aria-hidden="true">
+      <canvas id="scene"></canvas>
+      <img class="film__fixe" src="assets/img/axiom-symbole.svg" alt="">
+      <div class="film__veil"></div>
+      <svg class="orbite" viewBox="0 0 120 120" aria-hidden="true">
+        <ellipse cx="60" cy="60" rx="54" ry="18" transform="rotate(-27 60 60)" class="orbite__fond"/>
+        <ellipse id="orbite-progres" cx="60" cy="60" rx="54" ry="18" transform="rotate(-27 60 60)" class="orbite__trait"/>
       </svg>
+    </div>
+
+    <div class="caps">
+      <div class="cap on" data-cap>
+        <p class="lab sur">Groupe multiservice · Kinshasa</p>
+        <h1 class="d1">Équiper, construire,<br>alimenter, livrer.</h1>
+        <p class="txt">Digital, énergie, location BTP et logistique réunis à Kinshasa : un seul interlocuteur, un devis numéroté et un suivi jusqu'à la livraison.</p>
+        <div class="acts"><a class="btn" href="#contact">Demander un devis</a><a class="btn btn--ghost" href="#services">Voir les services</a></div>
+      </div>
+      <div class="cap" data-cap>
+        <p class="lab sur"><span class="num">01</span> AXIOM Digital</p>
+        <h2 class="d2">Votre entreprise en ligne,<br>sans souci technique.</h2>
+        <p class="txt">Nous créons votre site ou votre application, l'hébergeons et entretenons votre informatique, pour un prix mensuel fixe.</p>
+        <p class="cle"><span class="num">300</span><sup>USD</sup><span>prix de départ d'un site vitrine</span></p>
+      </div>
+      <div class="cap" data-cap>
+        <p class="lab sur"><span class="num">02</span> Énergie &amp; Technique</p>
+        <h2 class="d2">Gardez la lumière<br>quand le réseau coupe.</h2>
+        <p class="txt">Solaire, électricité, réseau et vidéosurveillance, dimensionnés après une visite sur place, pour bureaux, commerces et maisons.</p>
+        <p class="cle"><span class="num">1</span><sup>visite</sup><span>sur place avant chaque devis d'installation</span></p>
+      </div>
+      <div class="cap" data-cap>
+        <p class="lab sur"><span class="num">03</span> Location BTP</p>
+        <h2 class="d2">Le matériel de chantier,<br>livré et monté.</h2>
+        <p class="txt">Échafaudages, pieds droits, coffrage et bétonnières, à la journée, à la semaine ou au mois : vous construisez, nous livrons.</p>
+        <p class="cle"><span class="num">12</span><sup>articles</sup><span>au catalogue de location</span></p>
+      </div>
+      <div class="cap" data-cap>
+        <p class="lab sur"><span class="num">04</span> Logistique</p>
+        <h2 class="d2">Vos marchandises,<br>de porte à porte.</h2>
+        <p class="txt">Enlèvement, chargement, transport et livraison dans Kinshasa et vers les provinces, avec le stockage entre deux étapes.</p>
+        <p class="cle"><span class="num">4</span><sup>véhicules</sup><span>camionnette, fourgon, plateau, benne</span></p>
+      </div>
+    </div>
+    <div class="film__bands"><div data-band></div><div data-band></div><div data-band></div><div data-band></div><div data-band></div></div>
+  </section>
+
+  <section class="sec" id="services">
+    <div class="sec__tete" data-vu>
+      <p class="lab">Services</p>
+      <h2 class="d2">Tout ce dont votre projet a besoin,<br>sous un même toit.</h2>
+      <p class="txt">Les quatre premiers sont nos pôles principaux ; les autres sont réalisés avec des partenaires que nous coordonnons.</p>
+    </div>
+    <ul class="svc" data-vu>
+      <li><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="16"/><path d="M12 26h8M16 22v4M9 12l3 3-3 3M15 18h6"/></svg><span class="num">01</span><h3>AXIOM Digital</h3><p>Sites web, applications, logiciels de gestion.</p></li>
+      <li><svg viewBox="0 0 32 32"><path d="M18 3 8 18h8l-2 11 10-15h-8z"/></svg><span class="num">02</span><h3>Énergie &amp; Technique</h3><p>Électricité, solaire, réseaux, vidéosurveillance.</p></li>
+      <li><svg viewBox="0 0 32 32"><path d="M6 29V7M26 29V7M6 11h20M6 19h20M6 27h20M6 11l20 8M26 11 6 19"/></svg><span class="num">03</span><h3>Location BTP</h3><p>Échafaudages, pieds droits, coffrage, bétonnières.</p></li>
+      <li><svg viewBox="0 0 32 32"><path d="M2 9h17v14H2zM19 14h6l5 5v4H19z"/><circle cx="8" cy="25" r="2.5"/><circle cx="24" cy="25" r="2.5"/></svg><span class="num">04</span><h3>Logistique</h3><p>Transport routier, manutention, stockage.</p></li>
+      <li><svg viewBox="0 0 32 32"><path d="M4 10 16 4l12 6v12l-12 6-12-6zM4 10l12 6 12-6M16 16v12"/></svg><span class="num">05</span><h3>Commerce &amp; import</h3><p>Matériel informatique, équipements, matériaux.</p></li>
+      <li><svg viewBox="0 0 32 32"><path d="M3 28h26M6 28V14l10-8 10 8v14M12 28v-8h8v8"/></svg><span class="num">06</span><h3>Construction &amp; rénovation</h3><p>Aménagement de bureaux et de bâtiments.</p></li>
+      <li><svg viewBox="0 0 32 32"><rect x="5" y="4" width="22" height="9"/><rect x="5" y="19" width="22" height="9"/><path d="M9 8.5h3M9 23.5h3M20 8.5h3M20 23.5h3"/></svg><span class="num">07</span><h3>Maintenance &amp; hébergement</h3><p>Postes, serveurs, sites hébergés et sauvegardés.</p></li>
+      <li><svg viewBox="0 0 32 32"><rect x="4" y="7" width="24" height="21"/><path d="M4 13h24M10 4v6M22 4v6M10 19h4M18 19h4M10 24h4"/></svg><span class="num">08</span><h3>Événementiel &amp; voyages</h3><p>Événements d'entreprise, billets, hôtels.</p></li>
+    </ul>
+  </section>
+
+  <section class="sec sec--methode">
+    <div class="sec__tete" data-vu>
+      <p class="lab">Méthode</p>
+      <h2 class="d2">De la demande à la livraison,<br>sans perdre le fil.</h2>
+    </div>
+    <ol class="etapes" data-vu>
+      <li><span class="grand num">01</span><h3>Vous décrivez votre besoin</h3><p>Par le formulaire, WhatsApp ou e-mail : lieu, délai, quantités, budget si vous l'avez.</p></li>
+      <li><span class="grand num">02</span><h3>Vous recevez un devis numéroté</h3><p>Une référence AXG-… suit votre demande ; le devis détaille les prix en USD et en francs congolais.</p></li>
+      <li><span class="grand num">03</span><h3>Nous réalisons et suivons</h3><p>Le travail démarre à la signature et à l'acompte ; nous restons votre contact après la livraison.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="poles">
+    <div class="sec__tete" data-vu>
+      <p class="lab">Pôles</p>
+      <h2 class="d2">Le détail de chaque pôle,<br>prix et catalogue compris.</h2>
+    </div>
+    <div class="poles" data-vu>
+      <a class="pole" href="digital.html"><span class="num">01</span><h3>AXIOM Digital</h3><p>Offres et prix : site vitrine, boutique, maintenance, hébergement.</p><span class="fl">Voir le pôle</span></a>
+      <a class="pole" href="energie.html"><span class="num">02</span><h3>Énergie &amp; Technique</h3><p>Solaire, électricité, réseaux, vidéosurveillance.</p><span class="fl">Voir le pôle</span></a>
+      <a class="pole" href="location.html"><span class="num">03</span><h3>Location BTP</h3><p>Le catalogue : échafaudages, pieds droits, coffrage, petit matériel.</p><span class="fl">Voir le catalogue</span></a>
+      <a class="pole" href="logistique.html"><span class="num">04</span><h3>Logistique</h3><p>Transport, manutention, stockage, livraison et fret.</p><span class="fl">Voir le pôle</span></a>
     </div>
   </section>
 
-  <div class="wrap">
-    <section class="block" id="poles">
-      <h2>Trois pôles, un seul interlocuteur</h2>
-      <p class="sub">Choisissez le domaine qui vous concerne pour voir nos prestations et nos prix.</p>
-      <div class="poles">
-        <a class="pole" href="digital.html">
-          <img src="https://images.unsplash.com/photo-1528901166007-3784c7dd3653?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Développeurs au travail sur leurs ordinateurs" loading="lazy">
-          <h3>AXIOM Digital</h3>
-          <p>Sites web, applications, hébergement et maintenance informatique.</p>
-          <span class="from">Site dès 300 USD</span>
-        </a>
-        <a class="pole" href="energie.html">
-          <img src="https://images.unsplash.com/photo-1668097613572-40b7c11c8727?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Technicien fixant des panneaux solaires" loading="lazy">
-          <h3>AXIOM Énergie &amp; Technique</h3>
-          <p>Électricité, solaire, réseaux, vidéosurveillance, bureaux clés en main.</p>
-          <span class="from">Sur devis après visite</span>
-        </a>
-        <a class="pole" href="services.html">
-          <img src="https://images.unsplash.com/photo-1765808376624-aba74b96859f?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Ouvriers posant une toiture en tôle rouge" loading="lazy">
-          <h3>AXIOM Services &amp; Commerce</h3>
-          <p>Achat et import de matériel, logistique, travaux, événements, voyages.</p>
-          <span class="from">Sur devis</span>
-        </a>
-      </div>
-    </section>
+  <section class="sec sec--faq" id="faq">
+    <div class="sec__tete" data-vu>
+      <p class="lab">Questions</p>
+      <h2 class="d2">Avant de<br>nous écrire.</h2>
+      <p class="txt">Une autre question : <a href="mailto:axiomceo@axiomgroupsarl.com">axiomceo@axiomgroupsarl.com</a></p>
+    </div>
+    <div class="faq" data-vu>
+      <details open><summary>Comment obtenir un devis ?</summary><p>Remplissez le formulaire ci-dessous : vous recevez une référence AXG-… et une confirmation par e-mail, puis un devis détaillé.</p></details>
+      <details><summary>Dans quelle devise payer ?</summary><p>Nos prix sont en dollars américains, payables en USD ou en francs congolais au taux du jour ; l'équivalent en francs figure sur chaque devis.</p></details>
+      <details><summary>Faut-il verser un acompte ?</summary><p>Oui, le travail ou la livraison démarre après la signature du devis et le versement d'un acompte, indiqué sur le devis.</p></details>
+      <details><summary>Une caution est-elle demandée pour la location ?</summary><p>Oui, une caution est demandée à la remise du matériel et rendue au retour, après vérification.</p></details>
+      <details><summary>Où intervenez-vous ?</summary><p>À Kinshasa pour l'ensemble des services ; les transports vers les provinces sont chiffrés au cas par cas.</p></details>
+      <details><summary>Qui réalise les travaux et transports ?</summary><p>Nos équipes pour le digital, l'énergie et la location ; des partenaires que nous coordonnons pour le transport, les travaux et les voyages. Vous gardez un seul interlocuteur.</p></details>
+    </div>
+  </section>
 
-    <section class="block">
-      <div class="split">
-        <div class="photo"><img src="https://images.unsplash.com/photo-1751703019097-02f294f45343?auto=format&amp;fit=crop&amp;w=1000&amp;q=70" alt="Ouvriers casqués travaillant sur un échafaudage tubulaire" loading="lazy"></div>
-        <div>
-          <h2>Location de matériel de chantier</h2>
-          <p class="sub">Échafaudages, pieds droits, coffrages et bétonnières, livrés sur votre chantier à Kinshasa, avec montage si vous le souhaitez.</p>
-          <ul class="list">
-            <li><b>Échafaudages</b><span>Tubulaires, à cadres ou roulants, avec planchers et garde-corps.</span></li>
-            <li><b>Pieds droits</b><span>Étais métalliques réglables pour vos dalles et poutres.</span></li>
-            <li><b>Coffrage et petit matériel</b><span>Panneaux, poutrelles, bétonnières, vibreurs à béton.</span></li>
-          </ul>
-          <div class="btns" style="margin-top:24px"><a class="btn" href="location.html">Voir le catalogue de location</a></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="block">
-      <div class="split rev">
-        <div class="photo"><img src="https://images.unsplash.com/photo-1738507869660-b44ea20ab037?auto=format&amp;fit=crop&amp;w=1000&amp;q=70" alt="Camions de marchandises roulant sur une route nationale" loading="lazy"></div>
-        <div>
-          <h2>Logistique, transport et manutention</h2>
-          <p class="sub">Enlèvement, chargement, transport routier, stockage et livraison de vos marchandises, dans Kinshasa et vers les provinces.</p>
-          <ul class="list">
-            <li><b>Transport routier</b><span>Camionnettes, fourgons, camions plateau et bennes.</span></li>
-            <li><b>Manutention</b><span>Équipes de chargement, chariot élévateur, palettisation.</span></li>
-            <li><b>Stockage et livraison</b><span>Entreposage à la palette, tournées de livraison, fret.</span></li>
-          </ul>
-          <div class="btns" style="margin-top:24px"><a class="btn" href="logistique.html">Voir les prestations logistiques</a></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="block">
-      <h2>Comment nous travaillons</h2>
-      <p class="sub">Le même déroulé pour chaque projet, du plus petit au plus grand.</p>
-      <ol class="steps">
-        <li><b>Vous décrivez votre besoin</b><span>Par téléphone, WhatsApp ou e-mail, avec le lieu, le délai et votre budget si vous l'avez.</span></li>
-        <li><b>Vous recevez un devis chiffré</b><span>Prestations détaillées, prix en USD et en francs congolais, délai de réalisation.</span></li>
-        <li><b>Nous réalisons et nous suivons</b><span>Le travail démarre à la signature, et nous restons votre contact après la livraison.</span></li>
-      </ol>
-    </section>
-
-    <section class="block">
-      <div class="about">
-        <div class="emblem"><img src="assets/img/logo-embleme.png" alt="Emblème d'AXIOM GROUP : un A argenté dans un cercle bleu traversé par une orbite" width="256" height="256" loading="lazy"></div>
-        <div>
-          <h2>La société</h2>
-          <p class="sub">AXIOM GROUP est une société à responsabilité limitée de droit congolais, installée à Lingwala.</p>
-          <dl class="facts">
-            <div><dt>Forme</dt><dd>SARL, régie par l'Acte uniforme OHADA</dd></div>
-            <div><dt>Capital</dt><dd>1 000 USD</dd></div>
-            <div><dt>Gérant</dt><dd>Néhémie Badibanga Kongolo</dd></div>
-            <div><dt>Siège</dt><dd>N°22, avenue Télévision, Lingwala, Kinshasa</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <section class="block">
-      <div class="cta">
-        <div><h2>Un projet à nous confier ?</h2><p>Dites-nous ce dont vous avez besoin, nous vous répondons avec un devis chiffré.</p></div>
-        <div class="btns"><a class="btn" href="contact.html">Demander un devis</a><a class="btn ghost" href="tel:+243823889051">Appeler le +243 82 388 90 51</a></div>
-      </div>
-    </section>
-  </div>
+  <section class="sec sec--contact" id="contact">
+    <div class="sec__tete" data-vu>
+      <p class="lab">Demander un devis</p>
+      <h2 class="d2">Parlez-nous de votre projet,<br>recevez votre devis.</h2>
+      <ul class="coord">
+        <li><span class="lab">Téléphone et WhatsApp</span><a href="tel:+243823889051">+243 82 388 90 51</a></li>
+        <li><span class="lab">E-mail</span><a href="mailto:axiomceo@axiomgroupsarl.com">axiomceo@axiomgroupsarl.com</a></li>
+        <li><span class="lab">Adresse</span>N°22, avenue Télévision, Lingwala, Kinshasa</li>
+      </ul>
+    </div>
+    <form id="devis" class="form" novalidate data-vu
+          data-envoi="https://script.google.com/macros/s/AKfycbxeRkiuHYofvpF65zJY3NAC0hQoBPMq2bZ_r-XsSbb1VJN8h7w15x7oC4cvuIR9HbI3/exec">
+      <div class="row"><label>Nom<input name="nom" autocomplete="name" required></label><label>Entreprise <span class="opt">facultatif</span><input name="entreprise" autocomplete="organization"></label></div>
+      <div class="row"><label>E-mail<input name="email" type="email" autocomplete="email" required></label><label>Téléphone<input name="tel" type="tel" autocomplete="tel" placeholder="+243 …"></label></div>
+      <label>Pôle concerné
+        <select name="pole">
+          <option value="digital">AXIOM Digital</option><option value="energie">Énergie &amp; Technique</option>
+          <option value="location">Location BTP</option><option value="logistique">Logistique</option>
+          <option value="services">Services &amp; Commerce</option><option value="autre">Je ne sais pas encore</option>
+        </select>
+      </label>
+      <label>Votre besoin<textarea name="message" rows="4" required placeholder="Ce que vous voulez, le lieu, le délai, les quantités."></textarea></label>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="err" role="alert"></p>
+      <p class="ok" role="status" hidden></p>
+      <button class="btn" type="submit">Envoyer la demande</button>
+      <p class="opt">Vos coordonnées servent uniquement à traiter votre demande et à vous envoyer le devis. Pour un catalogue détaillé (location, logistique), utilisez aussi les pages des pôles.</p>
+    </form>
+  </section>
 </main>
 
-<footer class="site-footer"><div class="wrap">
-  <div class="brand"><img src="assets/img/logo-embleme.png" alt="" width="52" height="52"><div><b>AXIOM GROUP SARL</b>N°22, avenue Télévision, quartier La Voix du Peuple, commune de Lingwala, Kinshasa, RD Congo</div></div>
-  <nav aria-label="Pôles"><a href="digital.html">AXIOM Digital</a><a href="energie.html">AXIOM Énergie &amp; Technique</a><a href="services.html">AXIOM Services &amp; Commerce</a><a href="location.html">Location de matériel BTP</a><a href="logistique.html">Logistique et transport</a></nav>
-  <div><a href="tel:+243823889051">+243 82 388 90 51</a><br><a href="contact.html">Demander un devis</a></div>
-  <p class="credits">Photos : Unsplash, sous licence Unsplash. © 2026 AXIOM GROUP SARL.</p>
-</div></footer>
+<footer class="ft">
+  <a class="brand" href="#film"><img src="assets/img/axiom-symbole.svg" alt="" width="34" height="29"><span>AXIOM <b>GROUP</b></span></a>
+  <p>AXIOM GROUP SARL · N°22, avenue Télévision, quartier La Voix du Peuple, Lingwala, Kinshasa, RD Congo</p>
+  <p><a href="tel:+243823889051">+243 82 388 90 51</a> · <a href="mailto:axiomceo@axiomgroupsarl.com">axiomceo@axiomgroupsarl.com</a></p>
+</footer>
+
+<script type="module" src="assets/js/page.js"></script>
 </body>
 </html>
