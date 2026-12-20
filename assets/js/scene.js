@@ -88,7 +88,7 @@ function resize() {
   const w = canvas.clientWidth, h = canvas.clientHeight;
   renderer.setSize(w, h, false); camera.aspect = w / h;
   // bureau : le logo se place dans la colonne gauche (grille 5/7), les légendes occupent la droite
-  const decal = canvas.dataset.decal != null ? +canvas.dataset.decal : 0.2;   // part de la largeur dont on décale le logo vers la gauche
+  const decal = (canvas.dataset.decal != null ? +canvas.dataset.decal : 0.2) + (w < 1300 ? 0.07 : 0);   // part de la largeur dont on décale le logo vers la gauche
   if (w / h > 1.15 && decal) camera.setViewOffset(w, h, w * decal, 0, w, h); else camera.clearViewOffset();
   camera.updateProjectionMatrix();
 }
@@ -102,7 +102,8 @@ function frame(now) {
   const seul = reduit ? 0 : 6 * Math.sin((now - debut) / 6000) * (fixe != null ? 1 : Math.max(0, 1 - actuel));
   logo.rotation.set(0, THREE.MathUtils.degToRad(lerp(a.yaw, b.yaw, f) + seul), 0);
   tmp.set(lerp(a.look[0], b.look[0], f), lerp(a.look[1], b.look[1], f), D / 2).applyEuler(logo.rotation);
-  const dist = lerp(a.dist, b.dist, f) * (camera.aspect < 1 ? 1.9 : 1);   // téléphone : plus de recul
+  // téléphone : plus de recul ; écran de bureau étroit : logo un peu plus petit pour ne pas passer sous le titre
+  const dist = lerp(a.dist, b.dist, f) * (camera.aspect < 1 ? 1.9 : canvas.clientWidth < 1300 ? 1.3 : 1);
   const el = THREE.MathUtils.degToRad(-6);
   camera.position.set(tmp.x, tmp.y + Math.sin(el) * dist, tmp.z + Math.cos(el) * dist);
   camera.lookAt(tmp);
